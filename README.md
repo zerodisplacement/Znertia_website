@@ -53,8 +53,7 @@ download named `znertia-1.0.iso`.
 
 ⚠️ The ISO itself is **not** in this folder or repo: GitHub repos reject
 single files over 100 MB. It lives split into parts as GitHub *Release*
-assets, and the Cloudflare Worker serves them stitched. A copy of the
-Worker script is kept next to this folder as `worker.js` for reference.
+assets, and the Cloudflare Worker serves them stitched. The Worker source is tracked in this repository as `worker.js`.
 
 ## Editing
 
