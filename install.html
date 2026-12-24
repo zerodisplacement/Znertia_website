@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Znertia — Installation Guide</title>
+  <meta name="description" content="A plain-language guide to downloading, installing, and using Znertia.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">[</span> ZNERTIA <span class="mark">]</span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="install.html" aria-current="page">Install</a>
+      <a href="download.html">Download</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Installing Znertia, in plain words</h1>
+    <p class="lede">
+      This guide is written for someone who has never installed an operating
+      system before. It explains what to download, how to put it on a USB
+      drive, how to install it on an entire disk or on a partition, and how to
+      use your new desktop. Take it slowly — you can stop and come back at any
+      point.
+    </p>
+
+    <figure class="figure">
+      <img src="assets/img/desktop.png" alt="The Znertia desktop showing the Waybar panel and a forest wallpaper">
+      <figcaption>The Znertia desktop: Hyprland with Waybar, a calm wallpaper, and everything within keyboard reach.</figcaption>
+    </figure>
+
+    <section class="panel">
+      <h2>What you need</h2>
+      <ul class="steps">
+        <li>A 64-bit x86 computer (<span class="mono">amd64</span>) that can boot from USB in UEFI mode.</li>
+        <li>At least <strong>12 GiB</strong> of disk space for Znertia.</li>
+        <li><strong>2 GiB of RAM</strong> minimum — 4 GiB or more is recommended.</li>
+        <li>A USB drive of <strong>8 GB or more</strong>. Everything on it will be erased when you write the ISO.</li>
+        <li>15–30 minutes of time, and a backup of anything important. Installing an operating system can erase disks and partitions.</li>
+      </ul>
+      <p class="small">The installer works completely offline. You do not need Wi-Fi or an internet connection to install Znertia.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Step 1 — Download Znertia</h2>
+      <p>Go to the <a href="download.html">Download page</a> and choose the latest
+      version. You will get one file: <span class="mono">znertia-1.0.iso</span>.
+      It is the entire operating system, packed into one image, and is about
+      2.5 GB. Leave it in your Downloads folder.</p>
+      <p class="muted">If you also see a checksum file (<span class="mono">.sha256</span>),
+      keep it next to the ISO. It lets you confirm the download is complete.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Step 2 — Put it on a USB drive</h2>
+      <p>Writing the ISO to a USB drive makes it a bootable installer.<br>
+      This step erases the USB drive completely — double-check that it contains nothing you need.</p>
+      <ul class="steps">
+        <li><strong>Windows:</strong> use <a href="https://rufus.ie/" target="_blank" rel="noopener">Rufus</a> or <a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a>. Pick the ISO, pick the USB drive, and press Start.</li>
+        <li><strong>macOS / Linux / Windows:</strong> <a href="https://etcher.balena.io/" target="_blank" rel="noopener">balenaEtcher</a> works the same way on every system.</li>
+        <li><strong>Linux command line:</strong> find the USB drive with <code>lsblk</code>, then write the ISO to the whole device (not a partition):</li>
+      </ul>
+<pre class="plaintext">sudo dd if=znertia-1.0.iso of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+      <p class="small">Replace <span class="mono">/dev/sdX</span> with your USB drive. For example <span class="mono">/dev/sdb</span>, never <span class="mono">/dev/sdb1</span>.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Step 3 — Start the computer from the USB drive</h2>
+      <ol class="steps">
+        <li>Shut the computer down completely.</li>
+        <li>Plug in the USB drive, then turn the computer on.</li>
+        <li>Open the boot menu — usually <span class="mono">F12</span>, <span class="mono">F11</span>, <span class="mono">F9</span>, or <span class="mono">Esc</span> depending on the brand.</li>
+        <li>Choose the USB drive under <strong>UEFI</strong> (not Legacy or CSM).</li>
+      </ol>
+      <div class="table-scroll">
+        <table class="keys">
+          <thead><tr><th>Brand</th><th>Boot-menu key</th></tr></thead>
+          <tbody>
+            <tr><td>Dell</td><td><span class="keycap">F12</span></td></tr>
+            <tr><td>HP</td><td><span class="keycap">F9</span> or <span class="keycap">Esc</span></td></tr>
+            <tr><td>Lenovo</td><td><span class="keycap">F12</span> (sometimes <span class="keycap">Fn</span> + <span class="keycap">F12</span>)</td></tr>
+            <tr><td>ASUS</td><td><span class="keycap">Esc</span> or <span class="keycap">F8</span></td></tr>
+            <tr><td>Acer</td><td><span class="keycap">F12</span></td></tr>
+            <tr><td>MSI</td><td><span class="keycap">F11</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">If booting from USB is not offered, enter your firmware settings and check that USB boot is enabled and the boot mode is UEFI.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Step 4 — Install Znertia</h2>
+      <p>The Znertia installer is a full-screen, black-and-white interface. Use the
+      arrow keys to move and <span class="mono">Enter</span> to choose.</p>
+
+      <h3>Welcome and checks</h3>
+      <p>On the welcome screen choose <strong>Install Znertia</strong>. You can also
+      <strong>Run compatibility checks</strong>, <strong>Try the live desktop</strong>,
+      or connect to Wi-Fi under <strong>Network (optional)</strong>. Installation
+      itself never needs the network.</p>
+      <p>After the checks pass, continue to <strong>Target selection</strong>.</p>
+
+      <h3>Two ways to install</h3>
+      <figure class="figure">
+        <img src="assets/img/installer-modes.svg" alt="Diagram comparing entire-disk installation with cfdisk partition installation">
+        <figcaption>Choose one: erase a whole disk automatically, or prepare and choose a partition with cfdisk.</figcaption>
+      </figure>
+
+      <h3>Option A — Install on an entire disk</h3>
+      <p>Best for a spare disk, a new computer, or a clean wipe. Everything on the
+      selected disk is replaced.</p>
+      <ol class="steps">
+        <li>Choose an <strong>ENTIRE DISK</strong> entry.</li>
+        <li>The installer creates an automatic GPT layout: a small BIOS boot partition, a 512 MiB EFI System Partition, and the rest for Znertia.</li>
+        <li>On the account/settings screen choose the root filesystem: <strong>Btrfs</strong> (recommended — needed for snapshot rollback), ext4, ext3, ext2, XFS, or f2fs.</li>
+        <li>Review the summary, type the exact <span class="mono">ERASE /dev/…</span> phrase, and press Enter.</li>
+      </ol>
+
+      <h3>Option B — Install on a partition using cfdisk</h3>
+      <p>Use this to keep Windows, dual-boot with another system, or install into a
+      partition you already prepared. Partition installs require UEFI boot. Other
+      partitions stay untouched.</p>
+      <ol class="steps">
+        <li>Choose the <strong>PARTITIONING → cfdisk</strong> entry for your disk.</li>
+        <li>cfdisk opens in the terminal. Use its menu to create, resize, or delete partitions:
+          <ul>
+            <li>If the disk is empty, choose a <strong>GPT</strong> partition table.</li>
+            <li>Create or keep an <strong>EFI System Partition</strong> of 512 MiB or more (type <span class="mono">EFI System</span>).</li>
+            <li>Create a <strong>Linux filesystem</strong> root partition of at least 12 GiB — or select an existing Linux partition you want to replace.</li>
+            <li>Do <strong>not</strong> touch Windows, recovery partitions, or an EFI System Partition you want to keep.</li>
+          </ul>
+        </li>
+        <li>Choose <strong>Write</strong>, confirm with <span class="mono">yes</span>, then <strong>Quit</strong>. Partition changes apply immediately.</li>
+        <li>Back in the installer, check the disk-layout chart and select your <strong>Linux root partition</strong>.</li>
+        <li>The selected root partition is formatted. A newly created or unformatted EFI System Partition is formatted when needed; an existing one is reused. Type the confirmation phrase shown on screen.</li>
+      </ol>
+
+      <h3>Account, passwords, and optional features</h3>
+      <ul class="steps">
+        <li>Enter your full name, username, hostname, timezone, keyboard layout, locale, and preferred theme (Nord or Everforest).</li>
+        <li>Set your user password and root password. Passwords stay hidden and are never written to logs.</li>
+        <li><strong>Additional features</strong> are all optional and off by default: <strong>LUKS2 disk encryption</strong>, <strong>RAID1 mirror</strong> (whole disks only; needs at least two eligible disks), and <strong>additional user accounts</strong>.</li>
+      </ul>
+      <p class="small">ZRAM swap is automatic on every install: a compressed swap device sized at twice your RAM. No swap partition is created.</p>
+
+      <h3>Confirmation and installation</h3>
+      <p>Review the disk-layout chart and summary carefully. Type the exact
+      <span class="mono">ERASE &lt;device&gt;</span> phrase to allow the installer to
+      write to the target. Nothing is erased before this step.</p>
+      <p>The progress screen shows a fixed checklist while Znertia is copied and
+      configured. Do not remove the USB drive or turn off the computer. When it
+      finishes choose <strong>Reboot now</strong>, remove the USB drive, and let the
+      computer start from its disk.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Step 5 — First boot</h2>
+      <p>The Znertia greeter appears. Sign in with the user account you created.</p>
+      <p>On first login Znertia creates your folders (Downloads, Documents, Pictures,
+      and so on), sets useful default apps such as <strong>imv</strong> for images,
+      applies your theme, and starts the desktop services. You are ready to go.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Step 6 — Update your system</h2>
+      <p>Right after installing, get the latest fixes and packages. Press
+      <span class="keycap">Super</span> + <span class="keycap">Space</span> to open
+      Walker, choose <strong>Updates</strong>, and press <strong>Update Znertia</strong>.
+      You can also run <span class="mono">znertia-update</span> in a terminal.</p>
+      <p>The update screen shows a live terminal stream of everything it changes.
+      Your files in <span class="mono">~/.config</span> and your overrides are kept.
+      If a conflict is found, it is reported instead of overwriting your work.</p>
+      <figure class="figure compact">
+        <img src="assets/img/update-manager.png" alt="The Znertia System Update screen">
+        <figcaption>Walker → Updates: check, stream, and apply whole-system updates in one place.</figcaption>
+      </figure>
+      <p class="small">On Btrfs installs you can roll back to a pre-update snapshot with <span class="mono">znertia-update --rollback</span> from the boot menu. If an update is interrupted, <span class="mono">znertia-update --recover</span> restores files safely.</p>
+    </section>
+
+    <section class="panel">
+      <h2>How Znertia fits together</h2>
+      <figure class="figure">
+        <img src="assets/img/architecture.svg" alt="Diagram showing how the Znertia desktop, theme, control, and update layers sit on Debian">
+        <figcaption>Hyprland and your apps sit on top of Znertia's theme, setup, control, and update layers — all on a Debian 13 foundation.</figcaption>
+      </figure>
+      <p>Znertia's own code and defaults live in <span class="mono">~/.local/share/znertia</span>.
+      Your configuration lives in <span class="mono">~/.config</span> — it is copied
+      once from the defaults and never overwritten by updates, so your changes
+      are yours to keep.</p>
+    </section>
+
+    <section class="panel" id="keybinds">
+      <h2>Keybinds — running your desktop</h2>
+      <p><span class="keycap">Super</span> is the Windows key on most keyboards
+      (the Command key on Mac keyboards). Almost everything is reachable from
+      the keyboard:</p>
+
+      <figure class="figure">
+        <img src="assets/img/keybindings.svg" alt="Znertia keybinds cheat sheet">
+        <figcaption>Keep this handy while you get used to the desktop.</figcaption>
+      </figure>
+
+      <h3>Open things</h3>
+      <div class="table-scroll">
+        <table class="keys">
+          <thead><tr><th>Shortcut</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Super + Space</td><td>Open Walker — the app launcher for applications, files, and menus</td></tr>
+            <tr><td>Super + Alt + Space</td><td>Open the System Control Center</td></tr>
+            <tr><td>Super + Q</td><td>Open the foot terminal</td></tr>
+            <tr><td>Super + E</td><td>Open the file manager (Nautilus)</td></tr>
+            <tr><td>Super + Ctrl + T</td><td>Open the theme selector (Nord / Everforest)</td></tr>
+            <tr><td>Super + Ctrl + Shift + T</td><td>Open the wallpaper selector</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Windows and workspaces</h3>
+      <div class="table-scroll">
+        <table class="keys">
+          <thead><tr><th>Shortcut</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Super + C</td><td>Close the active window</td></tr>
+            <tr><td>Super + V</td><td>Toggle the active window between tiled and floating</td></tr>
+            <tr><td>Super + F</td><td>Toggle fullscreen</td></tr>
+            <tr><td>Super + J</td><td>Toggle the current layout split</td></tr>
+            <tr><td>Super + Arrow keys</td><td>Move focus between windows (left, right, up, down)</td></tr>
+            <tr><td>Super + 1…0</td><td>Switch to workspace 1–10</td></tr>
+            <tr><td>Super + Shift + 1…0</td><td>Move the active window to workspace 1–10</td></tr>
+            <tr><td>Super + S</td><td>Toggle the scratchpad workspace</td></tr>
+            <tr><td>Super + Shift + S</td><td>Move the active window to the scratchpad</td></tr>
+            <tr><td>Super + mouse wheel</td><td>Switch to the next or previous workspace</td></tr>
+            <tr><td>Super + left-drag / right-drag</td><td>Move / resize a window</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Screen, sound, and screenshots</h3>
+      <div class="table-scroll">
+        <table class="keys">
+          <thead><tr><th>Shortcut</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>Super + L</td><td>Lock the screen</td></tr>
+            <tr><td>Print or Ctrl + Shift + S</td><td>Take a screenshot of a selected region</td></tr>
+            <tr><td>Shift + Print</td><td>Take a screenshot of every display</td></tr>
+            <tr><td>Brightness keys</td><td>Adjust screen brightness with an on-screen display</td></tr>
+            <tr><td>Volume keys</td><td>Adjust volume or mute with an on-screen display</td></tr>
+            <tr><td>Esc</td><td>Close a menu or return from Apps to System Control</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>What's inside System Control</h3>
+      <p>Press <span class="keycap">Super</span> + <span class="keycap">Alt</span> + <span class="keycap">Space</span> to open it. You will find:</p>
+      <ul class="steps">
+        <li><strong>Apps</strong> — the application launcher.</li>
+        <li><strong>Setup</strong> — open your real configuration files in <span class="mono">~/.config</span>; edits are always kept.</li>
+        <li><strong>Style</strong> — themes, fonts, and wallpapers.</li>
+        <li><strong>Packages</strong> — Znertia Software for installing and removing apps.</li>
+        <li><strong>Updates</strong> — keep the whole system up to date.</li>
+        <li><strong>Trigger</strong> — Night Light, screenshots, Wi-Fi, Bluetooth, and audio.</li>
+        <li><strong>System</strong> — lock, suspend, restart, and shut down.</li>
+        <li><strong>Learn</strong> and <strong>About</strong> — guides and system information.</li>
+      </ul>
+      <p class="small">The battery icon in the top bar opens power profiles: Performance, Balanced, or Power Saver.</p>
+    </section>
+
+    <div class="do-dont">
+      <section class="panel do">
+        <h3><span class="marker">[✓]</span> Please do</h3>
+        <ul>
+          <li>Back up photos and documents you care about <strong>before</strong> installing.</li>
+          <li>Plug laptops into their charger while installing.</li>
+          <li>Use <strong>Try the live desktop</strong> first if you are unsure.</li>
+          <li>Read the partition list carefully before choosing a partition with cfdisk.</li>
+          <li>Run <strong>Updates</strong> after your first login.</li>
+        </ul>
+      </section>
+      <section class="panel dont">
+        <h3><span class="marker">[✗]</span> Please don't</h3>
+        <ul>
+          <li>Don't choose <strong>ENTIRE DISK</strong> on a disk that holds other operating systems or files you need.</li>
+          <li>Don't delete or resize partitions you don't recognise in cfdisk.</li>
+          <li>Don't turn the computer off or remove the USB drive during installation.</li>
+          <li>Don't use a USB drive that still has files you need — writing the ISO erases it.</li>
+        </ul>
+      </section>
+    </div>
+    <p></p>
+
+    <p><a class="btn" href="download.html">Download Znertia ↓</a> &nbsp; <a class="btn ghost" href="about.html">About Znertia</a></p>
+
+    <section class="panel">
+      <h2>Still need a hand?</h2>
+      <p class="muted">Email us at
+      <a href="mailto:zerodisplacement.co@gmail.com" data-config="email">zerodisplacement.co@gmail.com</a>,
+      join the <a href="https://discord.gg/Ss6n2ygJsM" data-config="discord">Discord server</a>,
+      or follow updates on <a href="https://x.com/zerodisplace" data-config="x">X</a>.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand"><span class="mark">[</span> ZNERTIA <span class="mark">]</span></p>
+        <p class="footer-tag">An operating system based on Debian — calm, fast,
+        and yours. Built in the open by Zero Displacement.</p>
+      </div>
+      <nav aria-label="Explore">
+        <h4>EXPLORE</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="install.html">Installation guide</a></li>
+          <li><a href="download.html">Download Znertia</a></li>
+          <li><a href="about.html">About us</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Contact">
+        <h4>CONTACT</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:zerodisplacement.co@gmail.com" data-config="email">zerodisplacement.co@gmail.com</a></li>
+          <li><a href="https://discord.gg/Ss6n2ygJsM" data-config="discord">Discord server</a></li>
+          <li><a href="https://x.com/zerodisplace" data-config="x">X (Twitter) — @zerodisplace</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>NEW HERE?</h4>
+        <p class="footer-tag">Read the <a href="install.html">plain-language installation
+        guide</a> before you download — it explains what to do, and what not to do,
+        step by step.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Znertia by Zero Displacement</span>
+      <span>Daniel Feynman · Ayan Nibir Kaushik</span>
+      <span>no trackers ··· no ads</span>
+      <span>Built on Debian</span>
+    </div>
+    <p class="footer-disclaimer">Znertia is an independent project and is not affiliated
+    with, endorsed by, or sponsored by the Debian Project. Debian is a trademark of
+    Software in the Public Interest, Inc.</p>
+  </div>
+</footer>
+
+<script src="assets/ascii.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

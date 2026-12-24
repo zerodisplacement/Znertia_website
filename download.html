@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Znertia — Download</title>
+  <meta name="description" content="Download Znertia.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">[</span> ZNERTIA <span class="mark">]</span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="install.html">Install</a>
+      <a href="download.html" aria-current="page">Download</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <h1>Download Znertia</h1>
+
+
+    <section class="panel" aria-labelledby="choose-heading">
+      <h2 id="choose-heading">Choose your version</h2>
+      <p class="muted">Pick a release, then press download. New here? The latest
+      version at the top is the one we recommend.</p>
+
+      <!-- No-JS fallback list below; with JS it is rebuilt from the
+           local releases list in assets/config.js. -->
+      <ul class="version-list" id="version-list">
+        <li>
+          <button type="button" class="version-option" aria-pressed="true" data-filename="znertia-1.0.iso">
+            <span class="ver">Znertia 1.0</span><span class="mono">znertia-1.0.iso</span><span class="meta">size n/a</span>
+          </button>
+        </li>
+      </ul>
+
+      <p style="margin-top:20px;">
+        <!-- With JS: rewritten to thankyou.html, which auto-starts the
+             Worker stream. Without JS: hits the Cloudflare Worker
+             directly (it sets Content-Disposition for the ISO). -->
+        <a class="btn" id="download-btn" href="https://znertia-download.zerodisplacement-co.workers.dev/">Download Znertia 1.0 ↓</a>
+      </p>
+      <p class="small" id="selected-version" aria-live="polite">Selected: Znertia 1.0 (<span class="mono">znertia-1.0.iso</span>)</p>
+      <p class="small">New to this? Read the <a href="install.html">installation guide</a> first —
+      it explains what to do with the file in plain words.</p>
+    </section>
+
+    <h2>Common questions</h2>
+    <!-- PLACEHOLDER FAQ: replace questions and answers with the real ones. -->
+
+    <details class="faq">
+      <summary>Is Znertia free?</summary>
+      <div class="faq-body">Yes, free to download and use under the MIT Liscense ( It is an open source project).</div>
+    </details>
+
+    <!--
+    <details class="faq">
+      <summary>Will it work on my computer?</summary>
+      <div class="faq-body">PLACEHOLDER — minimum requirements in plain words: processor,
+      memory, disk space, and “if it runs Debian comfortably, it will probably run Znertia.”</div>
+    </details>
+    -->
+
+    <details class="faq">
+      <summary>Is my current system safe if I try it?</summary>
+      <div class="faq-body">Ofcourse it is, you can always try the distribution using a bootable device wihtou making it download, and your current system stays intact that way.</div>
+    </details>
+
+    <details class="faq">
+      <summary>The download stopped or looks broken — what now?</summary>
+      <div class="faq-body">Most probably, because of internet connectivity or some blocker inside YOUR browser. Look the expected download size and crosscheck with your file once its downloaded. If the issue is on our end, it will be fixed within 1-2 hour, and you will be notified if it will take longer.</div>
+    </details>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand"><span class="mark">[</span> ZNERTIA <span class="mark">]</span></p>
+        <p class="footer-tag">An operating system based on Debian — calm, fast,
+        and yours. Built in the open by Zero Displacement.</p>
+      </div>
+      <nav aria-label="Explore">
+        <h4>EXPLORE</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="install.html">Installation guide</a></li>
+          <li><a href="download.html">Download Znertia</a></li>
+          <li><a href="about.html">About us</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Contact">
+        <h4>CONTACT</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:zerodisplacement.co@gmail.com" data-config="email">zerodisplacement.co@gmail.com</a></li>
+          <li><a href="https://discord.gg/Ss6n2ygJsM" data-config="discord">Discord server</a></li>
+          <li><a href="https://x.com/zerodisplace" data-config="x">X (Twitter) — @zerodisplace</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4>NEW HERE?</h4>
+        <p class="footer-tag">Read the <a href="install.html">plain-language installation
+        guide</a> before you download — it explains what to do, and what not to do,
+        step by step.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Znertia by Zero Displacement</span>
+      <span>Daniel Feynman · Ayan Nibir Kaushik</span>
+      <span>no trackers ··· no ads</span>
+      <span>Built on Debian</span>
+    </div>
+    <p class="footer-disclaimer">Znertia is an independent project and is not affiliated
+    with, endorsed by, or sponsored by the Debian Project. Debian is a trademark of
+    Software in the Public Interest, Inc.</p>
+  </div>
+</footer>
+
+<script src="assets/ascii.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
