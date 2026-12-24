@@ -14,6 +14,6 @@ window.ZNERTIA_CONFIG = {
 
   // Download URLs (Cloudflare Worker stitching the GitHub Release parts)
   releases: [
-    { version: "1.0", filename: "znertia-1.0.iso", path: "https://znertia-download.zerodisplacement-co.workers.dev/", size_bytes: 0 }
+    { version: "1.0", filename: "znertia-1.0.iso", path: "https://znertia-download.zerodisplacement-co.workers.dev/", size_bytes: 2628939776 }
   ]
 };

@@ -23,6 +23,27 @@ The Worker URL lives in `assets/config.js` (`releases[].path`) — that is
 the one place to change it. To offer multiple versions, add entries to
 `releases`; the version list and button update automatically.
 
+## ISO release parts
+
+The installable ISO is stored in this repository's GitHub Release (tag
+`latest`) as two equal parts because GitHub release assets must stay under
+2 GiB each:
+
+| Asset | Size (bytes) |
+| --- | --- |
+| `znertia-1.0.iso.part1` | 1,314,469,888 |
+| `znertia-1.0.iso.part2` | 1,314,469,888 |
+| Combined `znertia-1.0.iso` | 2,628,939,776 |
+
+Concatenated SHA-256:
+
+```text
+efa8bb02e59ef887fec98956ee267c713c21fdfd4d64716798e37088d14dfd5d  znertia-1.0.iso
+```
+
+The Cloudflare Worker streams `part1` then `part2` from the release as one
+download named `znertia-1.0.iso`.
+
 ## Hosting on GitHub Pages
 
 1. Create a GitHub repo, upload the **contents of this folder** to the
