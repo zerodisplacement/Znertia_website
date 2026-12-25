@@ -7,9 +7,55 @@
   var cfg = window.ZNERTIA_CONFIG || {};
 
   /* ---------------------------------------------------------- ASCII art */
-  document.querySelectorAll("[data-ascii]").forEach(function (el) {
-    if (window.ZNERTIA_ASCII) el.textContent = window.ZNERTIA_ASCII;
-  });
+  /* On narrow screens the embedded latin-subset mono font lacks the
+     block/box glyphs, so each device's fallback font renders them with
+     a different advance width and the columns drift apart (glitchy).
+     There, render the same art as SVG shapes on a fixed grid instead.
+     Wider screens keep the original text rendering unchanged. */
+  var asciiMq = window.matchMedia("(max-width: 700px)");
+  function asciiSvg(art) {
+    var lines = art.split("\n");
+    var rows = lines.length;
+    var cols = 0;
+    lines.forEach(function (l) { if (l.length > cols) cols = l.length; });
+    var cw = 6, ch = 11, sw = 1.7;
+    var blocks = "", strokes = "";
+    lines.forEach(function (line, r) {
+      var y = r * ch, ym = y + ch / 2, yb = y + ch;
+      for (var c = 0; c < line.length; c++) {
+        var x = c * cw, xm = x + cw / 2, xr = x + cw;
+        var d = "";
+        switch (line[c]) {
+          case "█": blocks += "M" + x + " " + y + "h" + cw + "v" + ch + "h-" + cw + "Z"; break;
+          case "═": d = "M" + x + " " + ym + "H" + xr; break;
+          case "║": d = "M" + xm + " " + y + "V" + yb; break;
+          case "╔": d = "M" + xm + " " + yb + "V" + ym + "H" + xr; break;
+          case "╗": d = "M" + x + " " + ym + "H" + xm + "V" + yb; break;
+          case "╚": d = "M" + xm + " " + y + "V" + ym + "H" + xr; break;
+          case "╝": d = "M" + x + " " + ym + "H" + xm + "V" + y; break;
+        }
+        if (d) strokes += d;
+      }
+    });
+    return (
+      '<svg class="ascii-art-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' +
+      cols * cw + " " + rows * ch +
+      '" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' +
+      '<path d="' + blocks + '" fill="currentColor"/>' +
+      '<path d="' + strokes + '" fill="none" stroke="currentColor" stroke-width="' + sw + '"/>' +
+      "</svg>"
+    );
+  }
+  function renderAscii() {
+    if (!window.ZNERTIA_ASCII) return;
+    var useSvg = asciiMq.matches;
+    document.querySelectorAll("[data-ascii]").forEach(function (el) {
+      if (useSvg) el.innerHTML = asciiSvg(window.ZNERTIA_ASCII);
+      else el.textContent = window.ZNERTIA_ASCII;
+    });
+  }
+  renderAscii();
+  if (asciiMq.addEventListener) asciiMq.addEventListener("change", renderAscii);
 
   /* ------------------------------------------------- config-driven links */
   document.querySelectorAll("[data-config]").forEach(function (el) {
