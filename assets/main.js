@@ -241,6 +241,7 @@
     var startTime = performance.now();
     var lastPaint = 0;
     var status = "Starting download…";
+    var started = false;
     var retrying = false;
     var active = true;
 
@@ -310,9 +311,12 @@
       addBytes: function (n) {
         if (n <= 0) return;
         doneBytes += n;
-        if (retrying) {
+        if (!started || retrying) {
+          started = true;
           retrying = false;
           status = "Downloading…";
+          paint(true);
+          return;
         }
         paint(false);
       },
