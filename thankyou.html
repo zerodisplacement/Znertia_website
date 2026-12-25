@@ -28,32 +28,21 @@
 
     <h1>Thank you for downloading Znertia</h1>
     <p class="lede" style="margin-left:auto; margin-right:auto;">
-      Save <span class="mono" id="thanks-filename">znertia-1.0.iso</span>
-      as one complete file. Press the button below and choose where to save it.
+      Your download of <span class="mono" id="thanks-filename">znertia-1.0.iso</span>
+      should start automatically in a few seconds.
     </p>
 
     <section class="panel" style="text-align:left;">
-      <h2>Save your ISO</h2>
-      <p class="muted">The browser downloads the ISO in ranges and writes them
-      straight into a single file, so you don't need to join anything afterwards.
-      Keep this tab open until it finishes.</p>
+      <h2>Nothing happening?</h2>
+      <p class="muted">Some browsers ask before downloading, or block the automatic
+      start. If nothing has started after a few seconds, use the button below:</p>
       <p>
-        <!-- With JS: opens the save picker and starts the range downloader.
-             Without JS: goes back to the download page's fallback. -->
-        <a class="btn" id="manual-link" href="download.html">
-          Save znertia-1.0.iso ↓
+        <!-- Static file download: href may be rewritten by assets/main.js
+             from the ?f= parameter using the local releases list. -->
+        <a class="btn" id="manual-link" href="https://znertia-download.zerodisplacement-co.workers.dev/">
+          Click here to download ↓
         </a>
       </p>
-      <div id="download-area" aria-live="polite"></div>
-      <noscript>
-        <p class="muted">JavaScript is off, so download the two parts and combine them
-        with <code>cat znertia-1.0.iso.part1 znertia-1.0.iso.part2 &gt; znertia-1.0.iso</code>
-        (or <code>copy /b</code> on Windows):</p>
-        <p>
-          <a class="btn ghost" href="https://github.com/zerodisplacement/znertia-website/releases/download/latest/znertia-1.0.iso.part1">Download part 1 (1.2 GB)</a>
-          <a class="btn ghost" href="https://github.com/zerodisplacement/znertia-website/releases/download/latest/znertia-1.0.iso.part2">Download part 2 (1.2 GB)</a>
-        </p>
-      </noscript>
     </section>
 
     <p class="muted">
@@ -71,8 +60,7 @@
     <div class="footer-grid">
       <div>
         <p class="footer-brand"><span class="mark">[</span> ZNERTIA <span class="mark">]</span></p>
-        <p class="footer-tag">An operating system based on Debian — calm, fast,
-        and yours. Built in the open by Zero Displacement.</p>
+        <p class="footer-tag">Everything you need. One cohesive environment. No unnecessary friction.</p>
       </div>
       <nav aria-label="Explore">
         <h4>EXPLORE</h4>
@@ -91,18 +79,10 @@
           <li><a href="https://x.com/zerodisplace" data-config="x">X (Twitter) — @zerodisplace</a></li>
         </ul>
       </nav>
-      <div>
-        <h4>NEW HERE?</h4>
-        <p class="footer-tag">Read the <a href="install.html">plain-language installation
-        guide</a> before you download — it explains what to do, and what not to do,
-        step by step.</p>
-      </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Znertia by Zero Displacement</span>
-      <span>Daniel Feynman · Ayan Nibir Kaushik</span>
+      <span>© <span id="year">2026</span> Znertia by Zero Displacement · Daniel Feynman · Ayan Nibir Kaushik</span>
       <span>no trackers ··· no ads</span>
-      <span>Built on Debian</span>
     </div>
     <p class="footer-disclaimer">Znertia is an independent project and is not affiliated
     with, endorsed by, or sponsored by the Debian Project. Debian is a trademark of

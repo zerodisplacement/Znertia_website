@@ -43,27 +43,12 @@
       </ul>
 
       <p style="margin-top:20px;">
-        <!-- With JS: starts the range downloader and saves one ISO file.
-             Without JS: goes to the thankyou page, which carries the
-             direct-part fallback. -->
-        <a class="btn" id="download-btn" href="thankyou.html?f=znertia-1.0.iso&amp;v=1.0">Download Znertia 1.0 ↓</a>
+        <!-- With JS: rewritten to thankyou.html, which auto-starts the
+             Worker stream. Without JS: hits the Cloudflare Worker
+             directly (it sets Content-Disposition for the ISO). -->
+        <a class="btn" id="download-btn" href="https://znertia-download.zerodisplacement-co.workers.dev/">Download Znertia 1.0 ↓</a>
       </p>
       <p class="small" id="selected-version" aria-live="polite">Selected: Znertia 1.0 (<span class="mono">znertia-1.0.iso</span>)</p>
-      <p class="small">Expected SHA-256: <span class="mono" id="expected-sha" style="word-break:break-all;">efa8bb02e59ef887fec98956ee267c713c21fdfd4d64716798e37088d14dfd5d</span></p>
-      <div id="download-area" aria-live="polite"></div>
-      <noscript>
-        <div class="panel download-panel">
-          <h3>Download the two parts directly</h3>
-          <p class="muted">JavaScript is off, so download both parts and combine them
-          with one command: <code>cat znertia-1.0.iso.part1 znertia-1.0.iso.part2 &gt; znertia-1.0.iso</code>
-          (Linux/macOS) or <code>copy /b znertia-1.0.iso.part1+znertia-1.0.iso.part2 znertia-1.0.iso</code>
-          (Windows).</p>
-          <p>
-            <a class="btn ghost" href="https://github.com/zerodisplacement/znertia-website/releases/download/latest/znertia-1.0.iso.part1">Download part 1 (1.2 GB)</a>
-            <a class="btn ghost" href="https://github.com/zerodisplacement/znertia-website/releases/download/latest/znertia-1.0.iso.part2">Download part 2 (1.2 GB)</a>
-          </p>
-        </div>
-      </noscript>
       <p class="small">New to this? Read the <a href="install.html">installation guide</a> first —
       it explains what to do with the file in plain words.</p>
     </section>
@@ -91,7 +76,7 @@
 
     <details class="faq">
       <summary>The download stopped or looks broken — what now?</summary>
-      <div class="faq-body">The downloader retries interrupted chunks automatically. If it still fails, use the direct part downloads offered with the error, combine the two parts as shown, and check the SHA-256 (full size: 2,628,939,776 bytes). If the issue is on our end, it will be fixed within 1-2 hours, and you will be notified if it will take longer.</div>
+      <div class="faq-body">Most probably, because of internet connectivity or some blocker inside YOUR browser. Look the expected download size and crosscheck with your file once its downloaded. If the issue is on our end, it will be fixed within 1-2 hour, and you will be notified if it will take longer.</div>
     </details>
 
   </div>
@@ -102,8 +87,7 @@
     <div class="footer-grid">
       <div>
         <p class="footer-brand"><span class="mark">[</span> ZNERTIA <span class="mark">]</span></p>
-        <p class="footer-tag">An operating system based on Debian — calm, fast,
-        and yours. Built in the open by Zero Displacement.</p>
+        <p class="footer-tag">Everything you need. One cohesive environment. No unnecessary friction.</p>
       </div>
       <nav aria-label="Explore">
         <h4>EXPLORE</h4>
@@ -122,18 +106,10 @@
           <li><a href="https://x.com/zerodisplace" data-config="x">X (Twitter) — @zerodisplace</a></li>
         </ul>
       </nav>
-      <div>
-        <h4>NEW HERE?</h4>
-        <p class="footer-tag">Read the <a href="install.html">plain-language installation
-        guide</a> before you download — it explains what to do, and what not to do,
-        step by step.</p>
-      </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Znertia by Zero Displacement</span>
-      <span>Daniel Feynman · Ayan Nibir Kaushik</span>
+      <span>© <span id="year">2026</span> Znertia by Zero Displacement · Daniel Feynman · Ayan Nibir Kaushik</span>
       <span>no trackers ··· no ads</span>
-      <span>Built on Debian</span>
     </div>
     <p class="footer-disclaimer">Znertia is an independent project and is not affiliated
     with, endorsed by, or sponsored by the Debian Project. Debian is a trademark of

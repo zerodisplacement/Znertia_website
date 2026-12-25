@@ -50,7 +50,7 @@ body {
 
 ::selection { background: var(--accent); color: #0a0a0a; }
 
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; container-type: inline-size; }
 
 a { color: var(--accent); }
 a:hover { color: #ffffff; text-decoration: underline; }
@@ -97,24 +97,32 @@ main { padding: 40px 0 72px; }
 
 .lede { font-size: 1.12rem; color: var(--muted); max-width: 38em; }
 
-/* ASCII banner (filled from assets/ascii.js, sourced from files/ZAscii) */
+/* ASCII banner (filled from assets/ascii.js, sourced from files/ZAscii).
+   The art is 54 columns wide; at monospace advance ~0.6em it needs
+   ~32.4 * font-size px. Sizing from the container width (cqw) guarantees
+   it always fits, including phones. Rows are left-aligned inside a
+   fit-content block so short rows can't shift (source of the old
+   asymmetry: the top row was 53 chars vs 54 for the rest). */
 .ascii-banner {
   font-family: var(--font-mono);
-  font-size: clamp(5px, 1.65vw, 11px);
+  font-size: clamp(4px, 1.65vw, 11px); /* fallback for older browsers */
+  font-size: min(11px, calc(100cqw / 38));
   line-height: 1.15;
   letter-spacing: 0;
   color: var(--accent);
   white-space: pre;
   overflow-x: auto;
-  margin: 8px 0 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px auto 4px;
   padding: 18px 14px 14px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: 4px 4px 0 #000000;
-  text-align: center;
+  text-align: left;
 }
-.ascii-banner.small-banner { font-size: clamp(4px, 1vw, 7px); padding: 12px 10px 8px; }
+.ascii-banner.small-banner { font-size: clamp(3px, 1vw, 7px); font-size: min(7px, calc(100cqw / 38)); padding: 12px 10px 8px; }
 
 /* big ASCII numerals (download counter), rendered by assets/main.js */
 .ascii-count {
@@ -226,15 +234,15 @@ pre.plaintext {
   margin-top: 40px;
 }
 .footer-grid {
-  display: grid; gap: 28px;
-  grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
-  padding: 36px 0 28px;
+  display: grid; gap: 24px 40px;
+  grid-template-columns: 1.8fr 1fr 1fr;
+  padding: 32px 0 24px;
 }
-@media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 460px) { .footer-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 420px) { .footer-grid { grid-template-columns: 1fr; } }
 .footer-brand { font-family: var(--font-mono); font-weight: 700; letter-spacing: .14em; color: var(--ink); font-size: .95rem; margin: 0 0 .6em; }
 .footer-brand .mark { color: var(--accent); }
-.footer-tag { margin: 0; max-width: 26em; }
+.footer-tag { margin: 0; max-width: 30em; color: var(--muted); }
 .site-footer h4 {
   font-family: var(--font-mono); font-size: .78rem; letter-spacing: .14em;
   color: var(--ink); margin: 0 0 .7em; font-weight: 700;
@@ -300,37 +308,3 @@ table.keys tr:last-child td { border-bottom: 0; }
 .steps li { margin-bottom: .65em; }
 .panel h3 { margin-top: 1.2em; }
 .panel h3:first-child { margin-top: 0; }
-
-/* --------------------------------------------------- range ISO downloader */
-.download-panel { text-align: left; }
-.download-panel h3 { margin: 0 0 .6em; }
-.download-panel .btn { cursor: pointer; }
-.download-panel .btn + .btn { margin-left: 8px; }
-.progress-head {
-  display: flex; justify-content: space-between; gap: 12px;
-  font-family: var(--font-mono); font-size: .9rem;
-}
-.progress-track {
-  height: 14px; margin: 10px 0; overflow: hidden;
-  background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius);
-}
-.progress-fill {
-  display: block; width: 0%; height: 100%;
-  background: var(--accent); transition: width .12s linear;
-}
-.progress-stats {
-  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  font-family: var(--font-mono); font-size: .8rem;
-}
-.download-actions { margin: 14px 0 0; }
-.download-error {
-  color: var(--ink); border-left: 3px solid var(--accent);
-  padding-left: 10px; margin: 0 0 12px;
-}
-.part-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
-.download-success-text { margin: 12px 0 0; }
-.download-panel pre.plaintext { white-space: pre-wrap; word-break: break-word; }
-.download-panel .progress-speed { color: var(--muted); }
-@media (prefers-reduced-motion: reduce) {
-  .progress-fill { transition: none; }
-}
