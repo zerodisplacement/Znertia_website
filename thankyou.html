@@ -28,21 +28,32 @@
 
     <h1>Thank you for downloading Znertia</h1>
     <p class="lede" style="margin-left:auto; margin-right:auto;">
-      Your download of <span class="mono" id="thanks-filename">znertia-1.0.iso</span>
-      should start automatically in a few seconds.
+      Save <span class="mono" id="thanks-filename">znertia-1.0.iso</span>
+      as one complete file. Press the button below and choose where to save it.
     </p>
 
     <section class="panel" style="text-align:left;">
-      <h2>Nothing happening?</h2>
-      <p class="muted">Some browsers ask before downloading, or block the automatic
-      start. If nothing has started after a few seconds, use the button below:</p>
+      <h2>Save your ISO</h2>
+      <p class="muted">The browser downloads the ISO in ranges and writes them
+      straight into a single file, so you don't need to join anything afterwards.
+      Keep this tab open until it finishes.</p>
       <p>
-        <!-- Static file download: href may be rewritten by assets/main.js
-             from the ?f= parameter using the local releases list. -->
-        <a class="btn" id="manual-link" href="https://znertia-download.zerodisplacement-co.workers.dev/">
-          Click here to download ↓
+        <!-- With JS: opens the save picker and starts the range downloader.
+             Without JS: goes back to the download page's fallback. -->
+        <a class="btn" id="manual-link" href="download.html">
+          Save znertia-1.0.iso ↓
         </a>
       </p>
+      <div id="download-area" aria-live="polite"></div>
+      <noscript>
+        <p class="muted">JavaScript is off, so download the two parts and combine them
+        with <code>cat znertia-1.0.iso.part1 znertia-1.0.iso.part2 &gt; znertia-1.0.iso</code>
+        (or <code>copy /b</code> on Windows):</p>
+        <p>
+          <a class="btn ghost" href="https://github.com/zerodisplacement/znertia-website/releases/download/latest/znertia-1.0.iso.part1">Download part 1 (1.2 GB)</a>
+          <a class="btn ghost" href="https://github.com/zerodisplacement/znertia-website/releases/download/latest/znertia-1.0.iso.part2">Download part 2 (1.2 GB)</a>
+        </p>
+      </noscript>
     </section>
 
     <p class="muted">
