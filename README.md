@@ -38,14 +38,13 @@ worker.js   Cloudflare redirect + range pass-through fallback
   `download_url` (Internet Archive single file), `archive_url`, `filename`,
   `size_bytes`, `sha256`, `chunk_size`, `endpoint` (fallback Worker),
   and `parts[]` (GitHub fallback parts).
-- Clicking **Download Znertia** follows `download_url` directly to Internet
-  Archive. The static HTML has the same URL as a no-JS fallback.
-- **Try the alternate browser download** starts the legacy range downloader:
-  the browser fetches 16 MiB chunks from the Cloudflare Worker, which returns
-  GitHub's `206` upstream body untouched (native streaming, almost no CPU),
-  and writes them into one local ISO. This still works as a backup mirror.
-- Browsers without File System Access (Firefox/Safari/mobile) get the direct
-  two-part GitHub fallback from the alternate path.
+- The download page exposes a single **Download Znertia ↓** button. It
+  follows `download_url` directly to Internet Archive; the static HTML carries
+  the same URL so it works without JavaScript.
+- The legacy range downloader and GitHub two-part fallback remain in
+  `assets/main.js`, `assets/config.js` and `worker.js` as internal backup
+  infrastructure, but are no longer shown as a second download option on the
+  website.
 
 ## Internet Archive item (1.0)
 

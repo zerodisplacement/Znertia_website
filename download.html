@@ -27,34 +27,13 @@
     <h1>Download Znertia</h1>
 
 
-    <section class="panel" aria-labelledby="choose-heading">
-      <h2 id="choose-heading">Choose your version</h2>
-      <p class="muted">Pick a release, then press download. New here? The latest
-      version at the top is the one we recommend.</p>
-
-      <!-- No-JS fallback list below; with JS it is rebuilt from the
-           local releases list in assets/config.js. -->
-      <ul class="version-list" id="version-list">
-        <li>
-          <button type="button" class="version-option" aria-pressed="true" data-filename="znertia-1.0.iso">
-            <span class="ver">Znertia 1.0</span><span class="mono">znertia-1.0.iso</span><span class="meta">size n/a</span>
-          </button>
-        </li>
-      </ul>
-
-      <p style="margin-top:20px;">
+    <section class="panel">
+      <p style="margin-top:0;">
         <!-- Direct single-file download from Internet Archive; works with or
-             without JS. The alternate range downloader is behind the mirror link. -->
-        <a class="btn" id="download-btn" href="https://archive.org/download/znertia-1.0/znertia-1.0.iso">Download Znertia 1.0 ↓</a>
+             without JS. -->
+        <a class="btn" id="download-btn" href="https://archive.org/download/znertia-1.0/znertia-1.0.iso">Download Znertia ↓</a>
       </p>
-      <p class="small" id="selected-version" aria-live="polite">Selected: Znertia 1.0 (<span class="mono">znertia-1.0.iso</span>)</p>
-      <p class="small">Expected SHA-256: <span class="mono" id="expected-sha" style="word-break:break-all;">efa8bb02e59ef887fec98956ee267c713c21fdfd4d64716798e37088d14dfd5d</span></p>
-      <p class="small">Having trouble downloading? <button type="button" class="link-button" id="mirror-download-btn">Try the alternate browser download</button>.</p>
       <p class="small"><a href="https://archive.org/details/znertia-1.0" target="_blank" rel="noopener">View on Internet Archive</a></p>
-      <div id="download-area" aria-live="polite"></div>
-      <noscript>
-        <p class="small">JavaScript is off — the Download button above still works and downloads the complete single ISO file from Internet Archive.</p>
-      </noscript>
       <p class="small">New to this? Read the <a href="install.html">installation guide</a> first —
       it explains what to do with the file in plain words.</p>
     </section>
@@ -82,7 +61,7 @@
 
     <details class="faq">
       <summary>The download stopped or looks broken — what now?</summary>
-      <div class="faq-body">The main Download button downloads the complete ISO as one file from Internet Archive and supports resuming in your browser's download manager. If it is slow or blocked, try the alternate browser download link, then check the SHA-256 (full size: 2,628,939,776 bytes). If the issue is on our end, it will be fixed within 1-2 hours, and you will be notified if it will take longer.</div>
+      <div class="faq-body">The Download button downloads the complete ISO as one file from Internet Archive and supports resuming in your browser's download manager. If it stops, resume or restart it from your browser's downloads. If the issue is on our end, it will be fixed within 1-2 hours, and you will be notified if it will take longer.</div>
     </details>
 
   </div>
