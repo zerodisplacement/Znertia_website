@@ -56,8 +56,11 @@
       version. You will get one file: <span class="mono">znertia-1.0.iso</span>.
       It is the entire operating system, packed into one image, and is about
       2.5 GB. Leave it in your Downloads folder.</p>
-      <p class="muted">If you also see a checksum file (<span class="mono">.sha256</span>),
-      keep it next to the ISO. It lets you confirm the download is complete.</p>
+      <p class="muted">After downloading, confirm the file is complete by checking its
+      SHA-256: run <code>sha256sum znertia-1.0.iso</code> (Linux/macOS) or
+      <code>certutil -hashfile znertia-1.0.iso SHA256</code> (Windows) and compare it with
+      the value shown on the download page:
+      <span class="mono" style="word-break:break-all;">efa8bb02e59ef887fec98956ee267c713c21fdfd4d64716798e37088d14dfd5d</span>.</p>
     </section>
 
     <section class="panel">

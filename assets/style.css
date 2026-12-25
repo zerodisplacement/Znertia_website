@@ -234,7 +234,7 @@ pre.plaintext {
   margin-top: 40px;
 }
 .footer-grid {
-  display: grid; gap: 24px 40px;
+  display: grid; gap: 28px;
   grid-template-columns: 1.8fr 1fr 1fr;
   padding: 32px 0 24px;
 }
@@ -308,3 +308,37 @@ table.keys tr:last-child td { border-bottom: 0; }
 .steps li { margin-bottom: .65em; }
 .panel h3 { margin-top: 1.2em; }
 .panel h3:first-child { margin-top: 0; }
+
+/* --------------------------------------------------- range ISO downloader */
+.download-panel { text-align: left; }
+.download-panel h3 { margin: 0 0 .6em; }
+.download-panel .btn { cursor: pointer; }
+.download-panel .btn + .btn { margin-left: 8px; }
+.progress-head {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-family: var(--font-mono); font-size: .9rem;
+}
+.progress-track {
+  height: 14px; margin: 10px 0; overflow: hidden;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.progress-fill {
+  display: block; width: 0%; height: 100%;
+  background: var(--accent); transition: width .12s linear;
+}
+.progress-stats {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: .8rem;
+}
+.download-actions { margin: 14px 0 0; }
+.download-error {
+  color: var(--ink); border-left: 3px solid var(--accent);
+  padding-left: 10px; margin: 0 0 12px;
+}
+.part-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+.download-success-text { margin: 12px 0 0; }
+.download-panel pre.plaintext { white-space: pre-wrap; word-break: break-word; }
+.download-panel .progress-speed { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill { transition: none; }
+}
