@@ -645,6 +645,11 @@
   if (downloadBtn) {
     downloadBtn.addEventListener("click", function (ev) {
       if (!selected) return;
+      // Fire-and-forget country log (Worker POSTs only; no file served).
+      // Never blocks the download — errors are ignored.
+      if (selected.endpoint) {
+        try { fetch(selected.endpoint, { method: "POST", mode: "no-cors", keepalive: true }).catch(function () {}); } catch (e) {}
+      }
       // Direct single-file download (Internet Archive): let the browser handle
       // it normally. Only intercept when the release has no direct URL.
       if (selected.download_url) return;
