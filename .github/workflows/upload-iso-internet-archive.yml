@@ -1,0 +1,54 @@
+name: Upload ISO to Internet Archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      concurrency:
+        description: "Parallel multipart upload connections"
+        required: false
+        default: "8"
+      item:
+        description: "Existing Internet Archive item identifier"
+        required: false
+        default: "znertia-1.0"
+      remote_name:
+        description: "Filename inside the Internet Archive item"
+        required: false
+        default: "znertia-1.0.iso"
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install requests
+        run: python3 -m pip install --quiet requests
+
+      - name: Assemble ISO from GitHub release parts
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-delay 5 -o znertia-1.0.iso \
+            "https://github.com/zerodisplacement/znertia-website/releases/download/latest/znertia-1.0.iso.part1"
+          curl -fL --retry 5 --retry-delay 5 \
+            "https://github.com/zerodisplacement/znertia-website/releases/download/latest/znertia-1.0.iso.part2" \
+            >> znertia-1.0.iso
+          echo "efa8bb02e59ef887fec98956ee267c713c21fdfd4d64716798e37088d14dfd5d  znertia-1.0.iso" | sha256sum -c -
+          ls -lh znertia-1.0.iso
+
+      - name: Upload to Internet Archive
+        env:
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          python3 scripts/upload-internet-archive.py \
+            --file znertia-1.0.iso \
+            --item "${{ github.event.inputs.item }}" \
+            --remote-name "${{ github.event.inputs.remote_name }}" \
+            --concurrency "${{ github.event.inputs.concurrency }}"

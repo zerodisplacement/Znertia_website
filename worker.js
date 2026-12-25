@@ -7,8 +7,14 @@
 // returns GitHub's response body untouched (native streaming). The website
 // fetches those ranges directly and writes them into one local ISO file.
 //
+// The single-file ISO now lives on Internet Archive:
+//   https://archive.org/download/znertia-1.0/znertia-1.0.iso
+// The routes below keep the old download endpoint useful as a zero-CPU
+// redirect and as the browser-stitched fallback path.
+//
 // Routes:
-//   GET /                                  -> 302 to the website download page
+//   GET /, /iso, /download/iso             -> 302 to the Internet Archive ISO
+//   GET /page, /site                       -> 302 to the website download page
 //   GET /info                              -> release metadata (JSON)
 //   GET /part/{1|2}?start=N&end=N          -> 206 byte range of that part
 //   GET /part/{1|2} with Range: bytes=a-b  -> same as above (explicit range)
@@ -25,7 +31,9 @@ const PART_SIZE = 1314469888;
 const TOTAL_SIZE = 2628939776;
 const SHA256 = "efa8bb02e59ef887fec98956ee267c713c21fdfd4d64716798e37088d14dfd5d";
 const MAX_RANGE_BYTES = 64 * 1024 * 1024;
-const SITE_DOWNLOAD_URL = "https://znertia.zerodisplacement-co.workers.dev/download.html";
+const ARCHIVE_ISO_URL = "https://archive.org/download/znertia-1.0/znertia-1.0.iso";
+const ARCHIVE_DETAILS_URL = "https://archive.org/details/znertia-1.0";
+const SITE_DOWNLOAD_URL = "https://znertia.zerodisplacement-co.workers.dev/download";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -172,7 +180,15 @@ export default {
       );
     }
 
-    if (url.pathname === "/" || url.pathname === "/index.html") {
+    if (url.pathname === "/" || url.pathname === "/index.html" ||
+        url.pathname === "/iso" || url.pathname === "/download/iso") {
+      // Legacy download links now go straight to the single-file Internet Archive copy.
+      const headers = makeHeaders({ Location: ARCHIVE_ISO_URL });
+      headers.set("Cache-Control", "no-store");
+      return new Response(null, { status: 302, headers });
+    }
+
+    if (url.pathname === "/page" || url.pathname === "/site") {
       const headers = makeHeaders({ Location: SITE_DOWNLOAD_URL });
       headers.set("Cache-Control", "no-store");
       return new Response(null, { status: 302, headers });
@@ -183,6 +199,9 @@ export default {
         filename: FILENAME,
         total_size: TOTAL_SIZE,
         sha256: SHA256,
+        download_url: ARCHIVE_ISO_URL,
+        archive_url: ARCHIVE_DETAILS_URL,
+        site_url: SITE_DOWNLOAD_URL,
         part_size: PART_SIZE,
         max_range_bytes: MAX_RANGE_BYTES,
         parts: PART_URLS.map((url, i) => ({

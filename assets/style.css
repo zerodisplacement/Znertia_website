@@ -176,6 +176,13 @@ main { padding: 40px 0 72px; }
 .btn.ghost:hover { color: var(--accent); background: var(--panel-2); }
 .btn[disabled] { opacity: .45; pointer-events: none; }
 
+.link-button {
+  background: none; border: 0; padding: 0; margin: 0;
+  color: var(--accent); font: inherit; cursor: pointer;
+  text-decoration: underline;
+}
+.link-button:hover { color: #ffffff; }
+
 /* version toggle list (downloads page) */
 .version-list { list-style: none; margin: 0; padding: 0; }
 .version-list li { margin: 0 0 10px; }

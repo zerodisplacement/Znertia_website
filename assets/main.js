@@ -601,12 +601,12 @@
     }
     if (downloadBtn) {
       downloadBtn.removeAttribute("disabled");
-      // With JS the click handler starts the downloader directly; without JS
-      // this goes to the thankyou page, which carries the direct-part fallback.
+      // Primary path: a normal single-file download link (Internet Archive).
+      // If a release has no direct URL, fall back to the thankyou/range page.
       downloadBtn.removeAttribute("download");
-      downloadBtn.href =
-        "thankyou.html?f=" + encodeURIComponent(rel.filename) +
-        "&v=" + encodeURIComponent(rel.version);
+      downloadBtn.href = rel.download_url ||
+        ("thankyou.html?f=" + encodeURIComponent(rel.filename) +
+         "&v=" + encodeURIComponent(rel.version));
       downloadBtn.textContent = "Download Znertia " + rel.version + "  ↓";
     }
     if (announce) {
@@ -645,14 +645,26 @@
   if (downloadBtn) {
     downloadBtn.addEventListener("click", function (ev) {
       if (!selected) return;
+      // Direct single-file download (Internet Archive): let the browser handle
+      // it normally. Only intercept when the release has no direct URL.
+      if (selected.download_url) return;
       ev.preventDefault();
       startDownload(selected, document.getElementById("download-area"));
     });
   }
 
+  var mirrorBtn = document.getElementById("mirror-download-btn");
+  if (mirrorBtn) {
+    mirrorBtn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (!selected) return;
+      startDownload(selected, document.getElementById("download-area"));
+    });
+  }
+
   /* ------------------------------------------------- thank-you page */
-  // Manual button starts the same range downloader. There is no auto-start:
-  // the File System Access save picker requires a direct user gesture.
+  // Main button is the direct single-file download when configured;
+  // the mirror button starts the browser-stitched range downloader.
   var manual = document.getElementById("manual-link");
   if (manual) {
     var q = new URLSearchParams(location.search);
@@ -667,16 +679,24 @@
     if (fn && rel) fn.textContent = rel.filename;
 
     var area = document.getElementById("download-area");
-    manual.setAttribute("href", "download.html");
-    manual.addEventListener("click", function (ev) {
-      if (!rel) return;
-      ev.preventDefault();
-      startDownload(rel, area);
-    });
+    if (rel && rel.download_url) {
+      manual.setAttribute("href", rel.download_url);
+      manual.removeAttribute("download");
+    } else {
+      manual.setAttribute("href", "download.html");
+      manual.addEventListener("click", function (ev) {
+        if (!rel) return;
+        ev.preventDefault();
+        startDownload(rel, area);
+      });
+    }
 
-    if (rel && area && typeof window.showSaveFilePicker !== "function") {
-      renderFallback(area, rel, {
-        note: "This browser can't save the stitched ISO as a single file directly. Download the two parts below and combine them, or open this page in Chrome or Edge to save one file automatically.",
+    var thanksMirror = document.getElementById("mirror-download-btn");
+    if (thanksMirror) {
+      thanksMirror.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        if (!rel) return;
+        startDownload(rel, area);
       });
     }
   }

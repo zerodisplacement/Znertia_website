@@ -22,6 +22,10 @@ window.ZNERTIA_CONFIG = {
       filename: "znertia-1.0.iso",
       size_bytes: 2628939776,
       sha256: "efa8bb02e59ef887fec98956ee267c713c21fdfd4d64716798e37088d14dfd5d",
+      // Primary one-click single-file download hosted by Internet Archive.
+      download_url: "https://archive.org/download/znertia-1.0/znertia-1.0.iso",
+      archive_url: "https://archive.org/details/znertia-1.0",
+      // Alternate browser-stitched download (Cloudflare Worker -> GitHub parts).
       chunk_size: 16777216,
       endpoint: "https://znertia-download.zerodisplacement-co.workers.dev/",
       parts: [

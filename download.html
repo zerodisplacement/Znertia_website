@@ -43,26 +43,17 @@
       </ul>
 
       <p style="margin-top:20px;">
-        <!-- With JS: starts the range downloader and saves one ISO file.
-             Without JS: goes to the thankyou page, which carries the
-             direct-part fallback. -->
-        <a class="btn" id="download-btn" href="thankyou.html?f=znertia-1.0.iso&amp;v=1.0">Download Znertia 1.0 ↓</a>
+        <!-- Direct single-file download from Internet Archive; works with or
+             without JS. The alternate range downloader is behind the mirror link. -->
+        <a class="btn" id="download-btn" href="https://archive.org/download/znertia-1.0/znertia-1.0.iso">Download Znertia 1.0 ↓</a>
       </p>
       <p class="small" id="selected-version" aria-live="polite">Selected: Znertia 1.0 (<span class="mono">znertia-1.0.iso</span>)</p>
       <p class="small">Expected SHA-256: <span class="mono" id="expected-sha" style="word-break:break-all;">efa8bb02e59ef887fec98956ee267c713c21fdfd4d64716798e37088d14dfd5d</span></p>
+      <p class="small">Having trouble downloading? <button type="button" class="link-button" id="mirror-download-btn">Try the alternate browser download</button>.</p>
+      <p class="small"><a href="https://archive.org/details/znertia-1.0" target="_blank" rel="noopener">View on Internet Archive</a></p>
       <div id="download-area" aria-live="polite"></div>
       <noscript>
-        <div class="panel download-panel">
-          <h3>Download the two parts directly</h3>
-          <p class="muted">JavaScript is off, so download both parts and combine them
-          with one command: <code>cat znertia-1.0.iso.part1 znertia-1.0.iso.part2 &gt; znertia-1.0.iso</code>
-          (Linux/macOS) or <code>copy /b znertia-1.0.iso.part1+znertia-1.0.iso.part2 znertia-1.0.iso</code>
-          (Windows).</p>
-          <p>
-            <a class="btn ghost" href="https://github.com/zerodisplacement/znertia-website/releases/download/latest/znertia-1.0.iso.part1">Download part 1 (1.2 GB)</a>
-            <a class="btn ghost" href="https://github.com/zerodisplacement/znertia-website/releases/download/latest/znertia-1.0.iso.part2">Download part 2 (1.2 GB)</a>
-          </p>
-        </div>
+        <p class="small">JavaScript is off — the Download button above still works and downloads the complete single ISO file from Internet Archive.</p>
       </noscript>
       <p class="small">New to this? Read the <a href="install.html">installation guide</a> first —
       it explains what to do with the file in plain words.</p>
@@ -91,7 +82,7 @@
 
     <details class="faq">
       <summary>The download stopped or looks broken — what now?</summary>
-      <div class="faq-body">The downloader retries interrupted chunks automatically. If it still fails, use the direct part downloads offered with the error, combine the two parts as shown, and check the SHA-256 (full size: 2,628,939,776 bytes). If the issue is on our end, it will be fixed within 1-2 hours, and you will be notified if it will take longer.</div>
+      <div class="faq-body">The main Download button downloads the complete ISO as one file from Internet Archive and supports resuming in your browser's download manager. If it is slow or blocked, try the alternate browser download link, then check the SHA-256 (full size: 2,628,939,776 bytes). If the issue is on our end, it will be fixed within 1-2 hours, and you will be notified if it will take longer.</div>
     </details>
 
   </div>
