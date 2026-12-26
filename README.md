@@ -8,9 +8,27 @@ any static host (e.g. GitHub Pages from this repo's `main` branch).
 
 ```
 index.html  install.html  download.html  about.html   <- pages
-assets/     style.css / main.js / config.js / ascii.js, fonts/, img/
-worker.js   Cloudflare Worker source (POST-only country logger)
+assets/     style.css / main.js / config.js / ascii.js, fonts/, img/, favicons, og-image.jpg
+worker.js   Cloudflare Worker source (POST-only country logger, deployed separately)
+sitemap.xml / robots.txt                               <- search engine discovery
+wrangler.jsonc                                         <- Cloudflare static-site deploy config
 ```
+
+## Search engine discovery
+
+The site is indexed under the canonical origin
+`https://znertia.zerodisplacement-co.workers.dev/`. Pages are linked and
+canonicalised with clean URLs (`/`, `/install`, `/download`, `/about`);
+`thankyou` is intentionally `noindex`.
+
+- `/sitemap.xml` lists the four indexable pages.
+- `/robots.txt` allows crawling and points to the sitemap.
+- `index.html` keeps the Google Search Console verification meta tag, so
+  do not remove it.
+- To ask Google to (re)crawl, submit
+  `https://znertia.zerodisplacement-co.workers.dev/sitemap.xml` in
+  Google Search Console → Indexing → Sitemaps, then use URL Inspection →
+  Request indexing for the main pages.
 
 ## How downloading works
 
@@ -53,10 +71,24 @@ Redeploy with:
 npx wrangler deploy worker.js --name znertia-download --compatibility-date 2026-12-24
 ```
 
+## Deploying the static site
+
+The live site is the `znertia` Cloudflare Worker with static assets
+(see `wrangler.jsonc`). Files listed in `.assetsignore` are not uploaded.
+
+```bash
+npx wrangler deploy
+```
+
+`worker.js` is the separate country-logging Worker and is not part of
+this static-site deploy.
+
 ## Hosting on GitHub Pages
 
 Push this folder's **contents** to the repo root (`index.html` at the
 root), then enable Pages from the `main` branch in repo settings.
+If you move to a new origin, update the canonical URLs, Open Graph URLs,
+JSON-LD URLs, `sitemap.xml`, and `robots.txt` to the new domain.
 
 ## Editing
 

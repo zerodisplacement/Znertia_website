@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://znertia.zerodisplacement-co.workers.dev/sitemap.xml

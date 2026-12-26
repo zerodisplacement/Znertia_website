@@ -158,7 +158,7 @@
       // thank-you page itself instead of navigating to it.
       downloadBtn.removeAttribute("download");
       downloadBtn.href =
-        "thankyou.html?f=" + encodeURIComponent(rel.filename) +
+        "/thankyou?f=" + encodeURIComponent(rel.filename) +
         "&v=" + encodeURIComponent(rel.version);
       downloadBtn.textContent = "Download Znertia " + rel.version + "  ↓";
     }
