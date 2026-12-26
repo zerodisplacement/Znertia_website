@@ -2,6 +2,7 @@
 .wrangler
 .github
 .assetsignore
+.gitignore
 worker.js
 scripts
 README.md
