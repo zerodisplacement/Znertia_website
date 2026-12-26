@@ -17,7 +17,7 @@ wrangler.jsonc                                         <- Cloudflare static-site
 ## Search engine discovery
 
 The site is indexed under the canonical origin
-`https://znertia.zerodisplacement-co.workers.dev/`. Pages are linked and
+`https://znertia.zerodisplacement.workers.dev/`. Pages are linked and
 canonicalised with clean URLs (`/`, `/install`, `/download`, `/about`);
 `thankyou` is intentionally `noindex`.
 
@@ -26,7 +26,7 @@ canonicalised with clean URLs (`/`, `/install`, `/download`, `/about`);
 - `index.html` keeps the Google Search Console verification meta tag, so
   do not remove it.
 - To ask Google to (re)crawl, submit
-  `https://znertia.zerodisplacement-co.workers.dev/sitemap.xml` in
+  `https://znertia.zerodisplacement.workers.dev/sitemap.xml` in
   Google Search Console → Indexing → Sitemaps, then use URL Inspection →
   Request indexing for the main pages.
 

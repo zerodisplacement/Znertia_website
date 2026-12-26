@@ -13,7 +13,7 @@ window.ZNERTIA_CONFIG = {
   xUrl: "https://x.com/zerodisplace",
 
   // Country-logging endpoint (POST only, no file served)
-  logEndpoint: "https://znertia-download.zerodisplacement-co.workers.dev/",
+  logEndpoint: "https://znertia-download.zerodisplacement.workers.dev/",
 
   // Releases: `path` is the direct download URL for the ISO.
   releases: [
